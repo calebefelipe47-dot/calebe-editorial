@@ -637,6 +637,57 @@ const BOOKS = [
   { id:"cambridge", title:"Sob as Luzes de Cambridge", author:"Jéssica Castro", genre:"Romance", color:"#1A1410",
     size:"15,5 × 23 cm", w:439, h:652, cover:"cambridge-capa.jpg",
     pages:["008","009","010","011","014","015","016","017","020","021","022","023"].map(n=>`cambridge-p${n}.jpg`) },
+  /* só capa */
+  { id:"anjos", title:"Mal’akh: Anjos", author:"Milton Rodrigues", color:"#0E3A40", cover:"livros/anjos/capa.jpg" },
+  { id:"sonda-me", title:"Sonda-me, Ó Deus", author:"Milton Rodrigues", color:"#0A1216", cover:"livros/sonda-me/capa.jpg" },
+  { id:"transicao", title:"Transição de Carreira e Reskilling", author:"Milton Rodrigues", color:"#6E1030", cover:"livros/transicao/capa.jpg" },
+  { id:"encontro-com-deus", title:"Encontro com Deus: Salmo 23", author:"Clauderi Roque Preuss", color:"#16301E", cover:"livros/encontro-com-deus/capa.jpg" },
+  { id:"proibido-proibir", title:"É Proibido Proibir", author:"Pastor Roque", color:"#0E2A30", cover:"livros/proibido-proibir/capa.jpg" },
+  { id:"emiliana", title:"Emiliana", author:"Inez Stadler", color:"#4A2A14", cover:"livros/emiliana/capa.jpg" },
+  { id:"desmoronar", title:"Quando a Vida Parece Desmoronar", author:"Gilberto Lopes", color:"#C9B8A4", cover:"livros/desmoronar/capa.jpg" },
+  { id:"biblia-humanoides", title:"A Bíblia como Resposta aos Humanoides", author:"Geraldo Aparecido Cardoso dos Santos", color:"#1E0E0A", cover:"livros/biblia-humanoides/capa.jpg" },
+  { id:"entropia", title:"A Entropia Inevitável da Obsolescência Humana", author:"Geraldo Aparecido Cardoso dos Santos", color:"#04060E", cover:"livros/entropia/capa.jpg" },
+  { id:"catedral", title:"A Catedral das Letras", author:"Geraldo Aparecido Cardoso dos Santos", color:"#0A0F20", cover:"livros/catedral/capa.jpg" },
+  { id:"beleza", title:"A Beleza Encantadora de Cada Dia", author:"Pe. Gilvan Dias", color:"#1A4A8A", cover:"livros/beleza/capa.jpg" },
+  { id:"mente-mente", title:"A Mente Mente", author:"Maria G. P. A. Soares", color:"#8FB8D8", cover:"livros/mente-mente/capa.jpg" },
+  { id:"casais", title:"Casais de Sucesso", author:"Pastor Laio Nunes", color:"#0C0A0A", cover:"livros/casais/capa.jpg" },
+  { id:"cada-um", title:"Cada Um em Seu Ser", author:"Fábio Junio Olímpio Cezário", color:"#D8D0C0", cover:"livros/cada-um/capa.jpg" },
+  { id:"herois", title:"Os Heróis de uma Antiga Fazenda", author:"Ruy Barros", color:"#4A200E", cover:"livros/herois/capa.jpg" },
+  { id:"cronicas-causos", title:"Crônicas e Causos", author:"Fernando Amorim", color:"#8A1420", cover:"livros/cronicas-causos/capa.jpg" },
+  { id:"mauricio", title:"Maurício da Pracinha", author:"Cristiane Felix", color:"#5A8A4A", cover:"livros/mauricio/capa.jpg" },
+  { id:"ugd", title:"UGD: A Jornada Sem Fim", author:"Ludio Vieira", color:"#7A3A14", cover:"livros/ugd/capa.jpg" },
+  { id:"doze-passos", title:"Os Doze Passos para a Luz", author:"Nardel Policena Silva", color:"#1A1408", cover:"livros/doze-passos/capa.jpg" },
+  { id:"revelacao", title:"Revelação Bíblica: Luz na Vida Cristã", author:"Sebastião da Silva", color:"#2A1408", cover:"livros/revelacao/capa.jpg" },
+  { id:"lacunas", title:"Lacunas da Formação Inicial Docente, na Era Digital", author:"Sebastião da Silva", color:"#0A1A34", cover:"livros/lacunas/capa.jpg" },
+  { id:"qi", title:"Q.I.: Muito Além dos Números", author:"Stênio Golden", color:"#0A1A30", cover:"livros/qi/capa.jpg" },
+  { id:"agostinho", title:"Santo Agostinho de Hipona", author:"O Católico", color:"#2A160A", cover:"livros/agostinho/capa.jpg" },
+  { id:"desafios-infancia", title:"Matrizes dos Desafios da Infância", author:"Célia Franz", color:"#8A6AA8", cover:"livros/desafios-infancia/capa.jpg" },
+  { id:"trem-da-vida", title:"O Trem da Vida", author:"Eduardo Presoti", color:"#1E1E40", cover:"livros/trem-da-vida/capa.jpg" },
+  { id:"endividamento", title:"Do Endividamento à Liberdade Financeira", author:"Adriano Gadelha Trócoli", color:"#0A1A3A", cover:"livros/endividamento/capa.jpg" },
+  { id:"visao", title:"Encontre a Visão do Seu Propósito", author:"Moises dos Reis", color:"#8AA8C8", cover:"livros/visao/capa.jpg" },
+  { id:"sonho-radio", title:"O Sonho que Virou Rádio", author:"José Heleno de Lima e José Adenilson Costa dos Santos", color:"#8A3A10", cover:"livros/sonho-radio/capa.jpg" },
+  { id:"cida-e-dao", title:"As Aventuras de Cida e Dão", author:"José Heleno de Lima", color:"#2A6AA0", cover:"livros/cida-e-dao/capa.jpg" },
+  { id:"constituicao", title:"O Resumo da Constituição", author:"Francisco Almeida de Mendonça", color:"#14301E", cover:"livros/constituicao/capa.jpg" },
+  { id:"kata", title:"Metodología Completa de Formación de Atletas de Kata", author:"Josuan Guzmán", color:"#1A0A08", cover:"livros/kata/capa.jpg" },
+  { id:"karate", title:"Karatê de Alto Rendimento", author:"Josuan Guzmán", color:"#1A0808", cover:"livros/karate/capa.jpg" },
+  { id:"a-caixa", title:"A Caixa", author:"Charlot Collier", color:"#1E140A", cover:"livros/a-caixa/capa.jpg" },
+  { id:"renan", title:"Renan de Papai", author:"Niedson Renan", color:"#C8906A", cover:"livros/renan/capa.jpg" },
+  { id:"baile-ipe", title:"O Baile do Ipê Amarelo", author:"Sidnei Rodrigues Neves e Sineide Rodrigues Neves", color:"#8A6A1A", cover:"livros/baile-ipe/capa.jpg" },
+  { id:"armadilhas-ego", title:"21 Armadilhas do Ego", author:"Pedro Paulo Muniz", color:"#14245A", cover:"livros/armadilhas-ego/capa.jpg" },
+  { id:"assessor", title:"Assessor de Elite", author:"Pedro Paulo Muniz", color:"#0E3A20", cover:"livros/assessor/capa.jpg" },
+  { id:"pais-presentes", title:"Pais Presentes, Filhos Fortes", author:"Gilberto Loureiro", color:"#1A2A4A", cover:"livros/pais-presentes/capa.jpg" },
+  { id:"cicatrizes", title:"Cicatrizes e Recomeços", author:"Volúnia Madeira", color:"#3A3050", cover:"livros/cicatrizes/capa.jpg" },
+  { id:"conservadorismo", title:"Conservadorismo sem Acepção de Pessoas", author:"Bruno de Carvalho Modesto", color:"#101826", cover:"livros/conservadorismo/capa.jpg" },
+  { id:"internisses", title:"Internisses de Interno", author:"Dr. Paulo Ricardo Botelho Costa", color:"#0C141A", cover:"livros/internisses/capa.jpg" },
+  { id:"carlota", title:"Carlota Joaquina & Seus Amores!", author:"André Fabiano da Costa", color:"#1A5A9A", cover:"livros/carlota/capa.jpg" },
+  { id:"condominio", title:"O Condomínio Nosso de Cada Dia", author:"Sérgio Chola", color:"#6A6664", cover:"livros/condominio/capa.jpg" },
+  { id:"domine-emocoes", title:"Domine Suas Emoções", author:"Sandra Camillo", color:"#14161A", cover:"livros/domine-emocoes/capa.jpg" },
+  { id:"na-cela", title:"Na Cela do Medo", author:"Eliel Tiago Brasil", color:"#100806", cover:"livros/na-cela/capa.jpg" },
+  { id:"luto-e-lutas", title:"Luto e Lutas", author:"Daniel S. Martins", color:"#0E1620", cover:"livros/luto-e-lutas/capa.jpg" },
+  { id:"sete-semanas", title:"7 Semanas de Crescimento com Deus", author:"Ângelo Máximo Rodrigues Pinto", color:"#1E3A30", cover:"livros/sete-semanas/capa.jpg" },
+  { id:"segredo", title:"O Segredo do Bem-Estar Emocional", author:"Ana Lúcia Coimbra", color:"#0A2A4A", cover:"livros/segredo/capa.jpg" },
+  { id:"tonzinho", title:"Tonzinho na Cidade do Comer Bem", author:"Moisés Allaion Ferreira", color:"#2A6A2A", cover:"livros/tonzinho/capa.jpg" },
+  { id:"caos-a-luz", title:"Do Caos à Luz", author:"Pr. Carlos Adilson", color:"#0A0806", cover:"livros/caos-a-luz/capa.jpg" },
   { id:"amostra", title:"Da página em branco ao livro", author:"Amostra de diagramação", color:"#24304F",
     size:"14,8 × 21 cm", note:"amostra", demo:true },
 ];
@@ -733,8 +784,8 @@ shelf.addEventListener('focusin',pause); shelf.addEventListener('focusout',()=>r
     document.getElementById('lupaTit').textContent=b.title; document.getElementById('lupaAut').textContent=b.author; };
   CAPAS.forEach((b,n)=>{
     const t=document.createElement('button'); t.type='button'; t.className='capa'; t.setAttribute('aria-label',`Ampliar a capa de ${b.title}, de ${b.author}`);
-    t.innerHTML=`<img src="${b.cover}" alt="" loading="lazy" width="300" height="450"><span class="t">${b.title}<span class="a">${b.author}</span></span>`;
-    const im=t.firstChild, estreita=()=>{ if(im.naturalWidth/im.naturalHeight<.63){ im.style.objectFit='contain'; im.style.background=b.color; } }; /* não corta capas estreitas */
+    t.innerHTML=`<img src="${b.cover}" alt="" loading="lazy" width="300" height="450" style="background:${b.color}"><span class="t">${b.title}<span class="a">${b.author}</span></span>`;
+    const im=t.firstChild, estreita=()=>{ if(im.naturalWidth/im.naturalHeight>.8){ im.style.cssText='object-fit:contain;object-position:bottom;box-shadow:none;border-radius:0'; return; } if(im.naturalWidth/im.naturalHeight<.63){ im.style.objectFit='contain'; im.style.background=b.color; } }; /* não corta capas estreitas, quadradas ou deitadas */
     im.addEventListener('load',estreita); if(im.complete) estreita();
     t.addEventListener('click',()=>{ mostra(n); lupa.showModal(); });
     grade.appendChild(t);
