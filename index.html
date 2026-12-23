@@ -178,6 +178,31 @@ section{padding-block:clamp(64px,9vw,112px)}
 .book-tab[aria-selected="true"] .cv{outline-color:var(--accent)}
 .book-tab .t{font-size:13.5px;font-weight:600;line-height:1.3;pointer-events:none}
 .book-tab .a{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+.book-tab.quadrado{width:calc(clamp(124px,17vw,200px)*1.5)}
+.book-tab.quadrado .cv{aspect-ratio:1}
+
+/* Vitrine: livros só com a capa */
+.mais{scroll-margin-top:88px;margin-top:clamp(48px,7vw,80px);display:grid;gap:28px;justify-items:start}
+.mais h3{font-size:clamp(26px,3.4vw,38px)}
+.capas{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px clamp(16px,2.4vw,28px)}
+.capa{display:grid;gap:10px;align-content:start;background:none;border:0;padding:0;color:var(--ink);font:inherit;text-align:left;cursor:zoom-in}
+.capa img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;display:block;border-radius:3px 6px 6px 3px;box-shadow:0 14px 26px rgba(0,0,0,.45);transition:transform .25s}
+.capa:hover img{transform:translateY(-4px)}
+.capa:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:4px}
+.capa .t{font-size:13.5px;font-weight:600;line-height:1.3}
+.capa .a{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+.capas:not(.todas) .capa:nth-child(n+13){display:none}
+@media (max-width:960px){.capas{grid-template-columns:repeat(4,minmax(0,1fr))}.capas:not(.todas) .capa:nth-child(n+9){display:none}}
+@media (max-width:640px){.capas{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}.capas:not(.todas) .capa:nth-child(n+7){display:none}.capa .t{font-size:12.5px}}
+.lupa{border:0;padding:20px;background:var(--stage);color:var(--ink);border-radius:14px;max-width:min(560px,94vw);max-height:96dvh;margin:auto}
+.lupa[open]{display:grid;justify-items:center;gap:14px}
+.lupa::backdrop{background:rgba(1,4,12,.86)}
+.lupa img{max-width:100%;max-height:68dvh;display:block;border-radius:3px 6px 6px 3px}
+.lupa-t{text-align:center;line-height:1.35}
+.lupa-t span{display:block;font-size:14px;color:var(--muted)}
+.lupa .navbtn{position:static;transform:none;width:44px;height:44px}
+.lupa #lupaX{justify-self:end}
+.lupa-nav{display:flex;gap:16px}
 .viewer{background:var(--stage);border-radius:14px;padding:clamp(14px,2.5vw,28px);position:relative}
 .viewer-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-bottom:16px}
 .viewer-bar .spec b{color:var(--ink);font-weight:500}
@@ -382,7 +407,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         </div>
         <p class="hint" id="hint">Deslize para virar a página<span class="rot"> · gire o celular para ampliar</span></p>
       </div>
+
+      <div class="mais">
+        <h3>Mais capas</h3>
+        <div class="capas" id="capas"></div>
+        <button class="btn glow ghost" id="capasBtn" type="button" aria-expanded="false" aria-controls="capas">Ver mais</button>
+      </div>
     </div>
+
+    <dialog class="lupa" id="lupa" aria-labelledby="lupaTit">
+      <button class="navbtn" id="lupaX" type="button" aria-label="Fechar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+      <img id="lupaImg" alt="">
+      <p class="lupa-t"><b id="lupaTit"></b><span id="lupaAut"></span></p>
+      <div class="lupa-nav">
+        <button class="navbtn" id="lupaAnt" type="button" aria-label="Capa anterior"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+        <button class="navbtn" id="lupaProx" type="button" aria-label="Próxima capa"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4 6 6-6 6"/></svg></button>
+      </div>
+    </dialog>
   </section>
 
   <section id="servicos">
@@ -472,13 +513,47 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    Para adicionar um livro real: preencha "pages" com as imagens
    das páginas, em ordem (capa, miolo..., contracapa), ex.:
    pages: ["livros/tesouro/p001.jpg", "livros/tesouro/p002.jpg", ...]
-   Livros sem páginas aparecem como "miolo em breve".
+   Só os livros com folheia:true abrem o miolo no folheador (precisam de "pages").
+   Os demais aparecem só com a capa, na vitrine "Mais capas", na ordem desta lista.
    ============================================================ */
 const BOOKS = [
-  { id:"avinu", title:"Avinu — Pai Nosso", author:"Milton Rodrigues", genre:"Fé e reflexão", color:"#5B3F1C",
+  { id:"kapall", folheia:true, title:"A Turma do Kapall: O Menino Árvore", author:"Roger Monsores", genre:"Literatura infantil", color:"#1F5A2A",
+    size:"20 × 20 cm", w:567, h:567, cover:"livros/kapall/capa.jpg",
+    pages:["004","005","006","007","008","009","010","011","012","013","014","015"].map(n=>`livros/kapall/p${n}.jpg`) },
+  { id:"qadosh", folheia:true, title:"Qadosh: Santos e Santidade", author:"Milton Rodrigues", genre:"Fé e reflexão", color:"#3A0C12",
+    size:"16 × 23 cm", w:454, h:652, cover:"livros/qadosh/capa.jpg",
+    pages:["016","017","026","027","030","031","032","033","046","047","048","049"].map(n=>`livros/qadosh/p${n}.jpg`) },
+  { id:"eden", folheia:true, title:"A Síndrome do Éden", author:"Pastor Laio Nunes", genre:"Fé", color:"#10201F",
+    size:"14 × 21 cm", w:397, h:595, cover:"livros/eden/capa.jpg",
+    pages:["010","011","012","013","016","017","022","023","030","031","038","039"].map(n=>`livros/eden/p${n}.jpg`) },
+  { id:"saudade", title:"Entre a Saudade e a Eternidade", author:"Milton Rodrigues", genre:"Fé e reflexão", color:"#0B2230",
+    size:"16 × 23 cm", w:454, h:652, cover:"livros/saudade/capa.jpg" },
+  { id:"seja-a-mudanca", title:"Seja a Mudança que Você Espera dos Outros", author:"Milton Rodrigues", genre:"Desenvolvimento pessoal", color:"#5A3A1C",
+    size:"16 × 23 cm", w:454, h:652, cover:"livros/seja-a-mudanca/capa.jpg" },
+  { id:"capitu", title:"Capitu sob Suspeita", author:"Ivan Melo", genre:"Crítica literária", color:"#232A1C",
+    size:"14 × 21 cm", w:397, h:595, cover:"livros/capitu/capa.jpg" },
+  { id:"madame-francis", title:"Madame Francis", author:"André Quaresma", genre:"Romance", color:"#3A0E14",
+    size:"16 × 23 cm", w:454, h:652, cover:"livros/madame-francis/capa.jpg" },
+  { id:"passaros", title:"Os Pássaros Migram para o Sul", author:"Camões Filho", genre:"Literatura", color:"#A33E1C",
+    size:"14 × 21 cm", w:397, h:595, cover:"livros/passaros/capa.jpg" },
+  { id:"ser-humano", title:"O Ser Humano Cansou-se de Ser Humano", author:"Adreano Vitor de Lima", genre:"Reflexão", color:"#15191C",
+    size:"16 × 23 cm", w:454, h:652, cover:"livros/ser-humano/capa.jpg" },
+  { id:"maquina", title:"A Máquina Controlada", author:"Mestre Oswaldo Dal Bello Jr.", genre:"Adestramento", color:"#15181C",
+    size:"14 × 21 cm", w:397, h:595, cover:"livros/maquina/capa.jpg" },
+  { id:"ahava", title:"Ahavá", author:"Milton Rodrigues", genre:"Fé e reflexão", color:"#3A2A12",
+    size:"16 × 23 cm", w:454, h:652, cover:"livros/ahava/capa.jpg" },
+  { id:"lev", title:"Lev: Um Coração Semelhante ao de Jesus", author:"Milton Rodrigues", genre:"Fé e reflexão", color:"#12305E",
+    size:"16 × 23 cm", w:454, h:652, cover:"livros/lev/capa.jpg" },
+  { id:"assuma", title:"Assuma Seu Poder", author:"Lucas Aguiar", genre:"Desenvolvimento pessoal", color:"#0A1230",
+    size:"14 × 21 cm", w:397, h:595, cover:"livros/assuma/capa.jpg" },
+  { id:"amor-falido", title:"Roteiro de Amor Falido", author:"Carla J. Manoel", genre:"Romance", color:"#1A0608",
+    size:"14 × 21 cm", w:397, h:595, cover:"livros/amor-falido/capa.jpg" },
+  { id:"sonhos", title:"Sonhos Não Morrem", author:"Valtéria Porto", genre:"Inspiração", color:"#8A6A3A",
+    size:"14 × 21 cm", w:397, h:595, cover:"livros/sonhos/capa.jpg" },
+  { id:"avinu", folheia:true, title:"Avinu — Pai Nosso", author:"Milton Rodrigues", genre:"Fé e reflexão", color:"#5B3F1C",
     size:"16 × 23 cm", w:454, h:652, cover:"avinu-capa.jpg",
     pages:["024","025","026","027","028","029","030","031","032","033"].map(n=>`avinu-p${n}.jpg`) },
-  { id:"empregabilidade", title:"Empregabilidade Infinita", author:"Milton Rodrigues", genre:"Carreira", color:"#0E1A2E",
+  { id:"empregabilidade", folheia:true, title:"Empregabilidade Infinita", author:"Milton Rodrigues", genre:"Carreira", color:"#0E1A2E",
     size:"16 × 23 cm", w:454, h:652, cover:"empregabilidade-capa.jpg",
     pages:["018","019","020","021","022","023","024","025","026","027"].map(n=>`empregabilidade-p${n}.jpg`) },
   { id:"desistir", title:"Quando tudo em você quer desistir", author:"Milton Rodrigues", genre:"Espiritualidade", color:"#12303A",
@@ -517,7 +592,7 @@ const BOOKS = [
   { id:"ensina-nos", title:"Ensina-nos a Contar os Dias", author:"Milton Rodrigues", genre:"Fé e reflexão", color:"#0E1A33",
     size:"16 × 23 cm", w:454, h:652, cover:"ensina-nos-capa.jpg",
     pages:["020","021","022","023","046","047","048","049","078","079","080","081"].map(n=>`ensina-nos-p${n}.jpg`) },
-  { id:"talent", title:"Manual de Talent Acquisition", author:"Milton Rodrigues", genre:"Carreira", color:"#13294B",
+  { id:"talent", folheia:true, title:"Manual de Talent Acquisition", author:"Milton Rodrigues", genre:"Carreira", color:"#13294B",
     size:"16 × 23 cm", w:454, h:652, cover:"talent-capa.jpg",
     pages:["014","015","016","017","018","019","054","055","056","057","058","059"].map(n=>`talent-p${n}.jpg`) },
   { id:"geracoes", title:"Gerações no Mercado de Trabalho", author:"Milton Rodrigues", genre:"Carreira", color:"#1A2340",
@@ -535,13 +610,13 @@ const BOOKS = [
   { id:"reflexoes", title:"Reflexões de um Longo Caminhar", author:"Carlos Rangel Júnior", genre:"Desenvolvimento pessoal", color:"#141210",
     size:"14 × 21 cm", w:397, h:595, cover:"reflexoes-capa.jpg",
     pages:["008","009","010","011","028","029","030","031","034","035","036","037"].map(n=>`reflexoes-p${n}.jpg`) },
-  { id:"matrizes", title:"Matrizes Psico-Homeopáticas", author:"Célia Franz", genre:"Psicologia", color:"#141A45",
+  { id:"matrizes", folheia:true, title:"Matrizes Psico-Homeopáticas", author:"Célia Franz", genre:"Psicologia", color:"#141A45",
     size:"16 × 23 cm", w:459, h:649, cover:"matrizes-capa.jpg",
     pages:["010","011","012","013","022","023","024","025","072","073","074","075"].map(n=>`matrizes-p${n}.jpg`) },
   { id:"autismo", title:"Autismo: Meu Anjo Azul", author:"Fabio Silva", genre:"Família", color:"#1E3FC4",
     size:"14,8 × 21 cm", w:420, h:595, cover:"autismo-capa.jpg",
     pages:["016","017","018","019","024","025","026","027","054","055","056","057"].map(n=>`autismo-p${n}.jpg`) },
-  { id:"diaspora", title:"Diáspora", author:"Gad Adler", genre:"Memória", color:"#1D3020",
+  { id:"diaspora", folheia:true, title:"Diáspora", author:"Gad Adler", genre:"Memória", color:"#1D3020",
     size:"14,8 × 21 cm", w:420, h:595, cover:"diaspora-capa.jpg",
     pages:["006","007","008","009","016","017","018","019","030","031","032","033"].map(n=>`diaspora-p${n}.jpg`) },
   { id:"servos", title:"Quando os Servos Montam e os Príncipes Caminham", author:"Pr. Gilson Souza", genre:"Liderança cristã", color:"#2B1D0C",
@@ -610,11 +685,13 @@ const host=document.getElementById('bookHost'), slider=document.getElementById('
 let pf=null, current=null;
 
 function ready(b){return b.demo || (b.pages && b.pages.length);}
-const SHELF=BOOKS.filter(b=>!b.demo);
+const ORDEM=['avinu','kapall','empregabilidade','eden','matrizes','qadosh','talent','diaspora'];
+const pos=b=>{ const i=ORDEM.indexOf(b.id); return i<0?99:i; };
+const SHELF=BOOKS.filter(b=>b.folheia).sort((a,b)=>pos(a)-pos(b));
 const track=document.createElement('div'); track.className='shelf-track'; shelf.appendChild(track);
 const mkTab=(b,clone)=>{
   const t=document.createElement('button');
-  t.type='button'; t.className='book-tab'; t.dataset.id=b.id;
+  t.type='button'; t.className='book-tab'+(b.w===b.h?' quadrado':''); t.dataset.id=b.id;
   if(clone){ t.tabIndex=-1; t.setAttribute('aria-hidden','true'); } else t.setAttribute('role','tab');
   t.innerHTML=`<span class="cv glow" style="background-color:${b.color}${b.cover?`;background-image:url('${b.cover}')`:''}"></span><span class="t">${b.title}<span class="a">${b.author}</span></span>`;
   t.addEventListener('click',e=>{ if(shelfMoved){ e.preventDefault(); return; } openBook(b.id); document.getElementById('viewer').scrollIntoView({behavior:'smooth',block:'center'}); });
@@ -645,6 +722,34 @@ window.addEventListener('pointerup',endDrag); window.addEventListener('pointerca
 shelf.addEventListener('mouseenter',pause); shelf.addEventListener('mouseleave',()=>{ if(dragId===null) resumeLater(400); });
 shelf.addEventListener('focusin',pause); shelf.addEventListener('focusout',()=>resumeLater(800));
 
+
+/* Vitrine de capas (livros sem folheia:true) */
+(function(){
+  const CAPAS=BOOKS.filter(b=>!b.demo&&!b.folheia), grade=document.getElementById('capas'),
+        lupa=document.getElementById('lupa'), img=document.getElementById('lupaImg');
+  let i=0;
+  const mostra=n=>{ i=(n+CAPAS.length)%CAPAS.length; const b=CAPAS[i];
+    img.src=b.cover; img.alt=`Capa de ${b.title}`;
+    document.getElementById('lupaTit').textContent=b.title; document.getElementById('lupaAut').textContent=b.author; };
+  CAPAS.forEach((b,n)=>{
+    const t=document.createElement('button'); t.type='button'; t.className='capa'; t.setAttribute('aria-label',`Ampliar a capa de ${b.title}, de ${b.author}`);
+    t.innerHTML=`<img src="${b.cover}" alt="" loading="lazy" width="300" height="450"><span class="t">${b.title}<span class="a">${b.author}</span></span>`;
+    const im=t.firstChild, estreita=()=>{ if(im.naturalWidth/im.naturalHeight<.63){ im.style.objectFit='contain'; im.style.background=b.color; } }; /* não corta capas estreitas */
+    im.addEventListener('load',estreita); if(im.complete) estreita();
+    t.addEventListener('click',()=>{ mostra(n); lupa.showModal(); });
+    grade.appendChild(t);
+  });
+  /* sempre 2 linhas; "Ver mais" abre o resto e "Ver menos" recolhe */
+  const mais=document.getElementById('capasBtn');
+  mais.addEventListener('click',()=>{ const aberta=grade.classList.toggle('todas');
+    mais.textContent=aberta?'Ver menos':'Ver mais'; mais.setAttribute('aria-expanded',aberta);
+    if(!aberta) document.querySelector('.mais').scrollIntoView({block:'start'}); });
+  document.getElementById('lupaX').addEventListener('click',()=>lupa.close());
+  document.getElementById('lupaAnt').addEventListener('click',()=>mostra(i-1));
+  document.getElementById('lupaProx').addEventListener('click',()=>mostra(i+1));
+  lupa.addEventListener('click',e=>{ if(e.target===lupa) lupa.close(); });
+  lupa.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){ e.stopPropagation(); mostra(i+1); } else if(e.key==='ArrowLeft'){ e.stopPropagation(); mostra(i-1); } });
+})();
 
 let closedEl=null;
 function build3d(b){
@@ -768,7 +873,7 @@ document.addEventListener('fullscreenchange',()=>{ if(current) openBook(current.
   document.addEventListener('pointerleave',()=>{ px=py=-9999; q(); });
 })();
 
-openBook(BOOKS[0].id);
+openBook(SHELF[0].id);
 </script>
 
 </body></html>
